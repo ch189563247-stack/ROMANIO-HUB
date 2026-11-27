@@ -1311,7 +1311,7 @@ local function computeWindowSize()
     local mobile = (UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled) or vp.X < 700
     local maxW = math.floor(vp.X * (mobile and 0.88 or 0.72))
     local maxH = math.floor(vp.Y * (mobile and 0.76 or 0.78))
-    local prefW = mobile and 460 or 720
+    local prefW = mobile and 500 or 720
     local prefH = mobile and 300 or 620
     local minW = mobile and 300 or 360
     local minH = mobile and 220 or 320
@@ -1352,6 +1352,7 @@ local function loadUI()
         SidebarCompacted = false,
         ShowMobileButtons = true,
         CornerRadius = 10,
+        SearchbarSize = UDim2.fromScale(0.68, 0.72),
         Font = Enum.Font.Gotham,
         ToggleKeybind = Enum.KeyCode.RightShift,
     })
@@ -1367,6 +1368,9 @@ local function loadUI()
                 if txt == "ROMANIO HUB" or txt == "ROMANIO HUB " then
                     d.Font = Enum.Font.GothamBold
                     d.Text = "ROMANIO HUB"
+                    if d.TextSize > 13 then
+                        d.TextSize = 13
+                    end
                 elseif txt == "V1" then
                     d.Font = Enum.Font.GothamMedium
                 elseif txt == "made by romanio" then
